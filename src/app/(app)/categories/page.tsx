@@ -26,7 +26,7 @@ export default async function CategoriesPage() {
           />
         }
       />
-      <div className="grid gap-6">
+      <div className="grid grid-cols-1 gap-6">
         {CATEGORY_KINDS.map((kind) => {
           const items = categories.filter((c) => c.kind === kind);
           return (

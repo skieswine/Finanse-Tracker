@@ -112,7 +112,8 @@ export function TransactionList({
       {total === 0 ? (
         <EmptyState icon={SearchX} title={t.filters.noResults} description={t.filters.noResultsHint} />
       ) : (
-        <div className={cn("grid gap-5", selecting && "pb-20")}>
+        // grid-cols-1 = minmax(0,1fr): long descriptions must truncate, not widen the page.
+        <div className={cn("grid grid-cols-1 gap-5", selecting && "pb-20")}>
           <p className="flex flex-wrap gap-x-3 px-1 text-sm text-muted-foreground tabular-nums">
             <span>{fmt(t.filters.results, { count: total })}</span>
             <span className="text-emerald-600 dark:text-emerald-400">

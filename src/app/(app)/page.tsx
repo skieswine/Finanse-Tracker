@@ -114,7 +114,7 @@ export default async function DashboardPage({ searchParams }: PageProps<"/">) {
         <MonthSwitcher month={month} basePath="/" intlLocale={intlLocale} t={t} />
       </div>
 
-      <div className="grid gap-4">
+      <div className="grid grid-cols-1 gap-4">
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           <StatCard label={t.dashboard.income} cents={sums.income} icon={ArrowDownLeft} whole />
           <StatCard label={t.dashboard.expenses} cents={sums.expenses} icon={ArrowUpRight} whole />
@@ -138,7 +138,7 @@ export default async function DashboardPage({ searchParams }: PageProps<"/">) {
           </Card>
         )}
 
-        <div className="grid gap-4 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           <Card>
             <CardHeader>
               <CardTitle>{t.dashboard.byCategory}</CardTitle>
@@ -162,7 +162,7 @@ export default async function DashboardPage({ searchParams }: PageProps<"/">) {
           </Card>
         </div>
 
-        <div className="grid gap-4 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           <Card>
             <CardHeader>
               <CardTitle>{t.dashboard.budgets}</CardTitle>

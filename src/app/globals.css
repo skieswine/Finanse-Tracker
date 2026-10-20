@@ -151,6 +151,9 @@
   }
   body {
     @apply bg-background text-foreground;
+    /* Never pan sideways on phones (iOS then shifts the fixed nav/header).
+       clip, unlike hidden, keeps position: sticky working. */
+    overflow-x: clip;
   }
   html {
     @apply font-sans;

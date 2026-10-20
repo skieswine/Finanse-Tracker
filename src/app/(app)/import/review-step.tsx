@@ -94,7 +94,7 @@ export function ReviewStep({ fileName, currency, onCurrencyChange, rows, dispatc
   );
 
   return (
-    <div className="grid gap-4">
+    <div className="grid grid-cols-1 gap-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm text-muted-foreground">{fmt(t.importer.found, { count: rows.length, file: fileName })}</p>
         {onCurrencyChange && (

@@ -28,7 +28,7 @@ export default async function DebtsPage() {
       {debts.length === 0 ? (
         <EmptyState icon={HandCoins} title={t.debts.emptyTitle} description={t.debts.emptyDescription} />
       ) : (
-        <div className="grid gap-3 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
           {debts.map((d) => {
             const ratio = d.paid_cents / d.amount_cents;
             const left = Math.max(0, d.amount_cents - d.paid_cents);

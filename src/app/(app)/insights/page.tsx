@@ -80,7 +80,7 @@ export default async function InsightsPage({ searchParams }: PageProps<"/insight
         <h1 className="text-2xl font-semibold tracking-tight">{t.nav.insights}</h1>
         <MonthSwitcher month={month} basePath="/insights" intlLocale={intlLocale} t={t} />
       </div>
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         {sections.map((s) => (
           <Card key={s.title}>
             <CardHeader>

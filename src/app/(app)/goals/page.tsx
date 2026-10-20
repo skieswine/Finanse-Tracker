@@ -28,7 +28,7 @@ export default async function GoalsPage() {
       {goals.length === 0 ? (
         <EmptyState icon={PiggyBank} title={t.goals.emptyTitle} description={t.goals.emptyDescription} />
       ) : (
-        <div className="grid gap-3 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
           {goals.map((g) => {
             const ratio = g.saved_cents / g.target_cents;
             return (
