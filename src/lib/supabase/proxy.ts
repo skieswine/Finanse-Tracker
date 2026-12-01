@@ -5,9 +5,9 @@ import type { Database } from "./database.types";
 
 // Reachable without a session: sign in, invite sign-up, password reset,
 // and /auth/callback (OAuth / reset-link return).
-const PUBLIC_PATHS = ["/login", "/register", "/forgot", "/auth", "/privacy"];
+const PUBLIC_PATHS = ["/login", "/register", "/forgot", "/auth", "/privacy", "/api/keepalive"];
 /** Public pages that signed-in users may also open (no redirect to "/"). */
-const OPEN_PATHS = ["/privacy"];
+const OPEN_PATHS = ["/privacy", "/api/keepalive"];
 
 /**
  * Refreshes the auth session cookie and redirects:

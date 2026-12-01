@@ -203,3 +203,8 @@
 - Імпорт без рахунку: валюту підказує парсер (`StatementParser.currency`, monobank → UAH); на екрані перевірки — вибір «Валюта виписки». З рахунком валюта, як і раніше, береться з рахунку.
 - PDF у Safari (iPhone/Mac) не читався: pdf.js робить `for await` по `ReadableStream`, а Safari цього не вміє ("undefined is not a function (near ...t of e...)"). Фікс: поліфіл `src/lib/import/stream-polyfill.ts` + обгортка-worker `public/pdf.worker.mjs` (імпортує `/pdf.worker.legacy.min.mjs` і додає поліфіл). Відтворено в Node без нативного ітератора. Кеш SW → `v3`. На екрані помилки імпорту є технічна деталь (етап + тип помилки).
 - Мобілка: довгі описи транзакцій розтягували сторінку (390 → 607 px), через що iOS зсував нижнє меню й шапку. Причина: `grid` без `grid-cols-1` бере min-content найдовшого `truncate`-тексту. Фікс: `grid-cols-1` (= minmax(0,1fr)) у сітках сторінок + `overflow-x: clip` на body як запобіжник.
+
+### 2026-12-01 — сайт «впав» перед співбесідою
+- Причина: Supabase Free ставить проєкт на паузу після ~7 днів без активності → Auth/DB не відповідають. Відновлення: Dashboard → Restore project.
+- Профілактика: `/api/keepalive` (анонімний запит до БД, RLS → 0 рядків) + Vercel Cron щодня о 06:00 UTC (`vercel.json`). Опційно `CRON_SECRET` у Vercel env — тоді ендпоінт приймає лише cron.
+- Next.js 16.4.0 → 16.4.6 (відома вразливість; збірка зупинялась з SecurityFatalError).
