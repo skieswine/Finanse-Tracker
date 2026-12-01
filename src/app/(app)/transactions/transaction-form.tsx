@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Plus } from "lucide-react";
+import { CategoryDialog } from "@/app/(app)/categories/category-dialog";
 import { CategoryIcon } from "@/components/category-icon";
 import { Field, FormError, SubmitButton, errorProps } from "@/components/forms/field";
 import { useFormAction } from "@/components/forms/use-form-action";
@@ -238,6 +240,20 @@ export function TransactionForm({ defaults, categories, accounts, goals, debts }
               onSelect={() => setCategoryId("")}
               value=""
               label={t.transactions.noCategory}
+            />
+            {/* Create a category on the spot; it is selected once saved. */}
+            <CategoryDialog
+              defaultKind={kind}
+              onCreated={setCategoryId}
+              trigger={
+                <button
+                  type="button"
+                  className="flex items-center gap-1 rounded-full border border-dashed py-1 pr-3 pl-2 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                >
+                  <Plus className="size-3.5" />
+                  {t.categories.add}
+                </button>
+              }
             />
           </div>
           {fe.category_id && (

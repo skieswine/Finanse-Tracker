@@ -232,6 +232,7 @@ export function TransactionList({
                               categoryId={tx.category_id}
                               isTransfer={tx.is_transfer}
                               categories={categories}
+                              newKind={tx.amount_cents > 0 ? "income" : "expense"}
                             />
                             {meta}
                           </div>

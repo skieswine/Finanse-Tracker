@@ -11,6 +11,8 @@ export type ActionState = {
   /** Form-level error (dictionary key). */
   error?: ValidationKey;
   fieldErrors?: FieldErrors;
+  /** Id of a newly created row (e.g. a category created from a transaction). */
+  id?: string;
 };
 
 /**

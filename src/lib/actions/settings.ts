@@ -54,13 +54,17 @@ export async function saveCategory(_prev: ActionState, formData: FormData): Prom
   if ("invalid" in ref) return { error: "invalid" };
 
   const supabase = await authedClient();
-  const { error } = ref.id
-    ? await supabase.from("categories").update(parsed.data).eq("id", ref.id)
-    : await supabase.from("categories").insert(parsed.data);
-
+  if (ref.id) {
+    const { error } = await supabase.from("categories").update(parsed.data).eq("id", ref.id);
+    if (isUniqueViolation(error)) return { fieldErrors: { name: "duplicate" } };
+    if (error) return { error: "saveFailed" };
+    return done();
+  }
+  // New category: return its id so a transaction can use it right away.
+  const { data, error } = await supabase.from("categories").insert(parsed.data).select("id").single();
   if (isUniqueViolation(error)) return { fieldErrors: { name: "duplicate" } };
   if (error) return { error: "saveFailed" };
-  return done();
+  return { ...done(), id: data.id };
 }
 
 export async function deleteCategory(id: string) {

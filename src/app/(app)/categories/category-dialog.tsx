@@ -15,17 +15,31 @@ import { CATEGORY_KINDS } from "@/lib/validation";
 import type { Category } from "@/lib/data";
 
 type CategoryDialogProps = {
-  trigger: ReactElement;
+  trigger?: ReactElement;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  /** Receives the id of a newly created category. */
+  onCreated?: (id: string) => void;
   category?: Category;
   defaultKind?: Category["kind"];
 };
 
-export function CategoryDialog({ trigger, category, defaultKind = "expense" }: CategoryDialogProps) {
+export function CategoryDialog({
+  trigger,
+  open,
+  onOpenChange,
+  onCreated,
+  category,
+  defaultKind = "expense",
+}: CategoryDialogProps) {
   const { t } = useI18n();
   return (
     <FormDialog
       title={category ? t.categories.edit : t.categories.add}
       trigger={trigger}
+      open={open}
+      onOpenChange={onOpenChange}
+      onSaved={(result) => result.id && onCreated?.(result.id)}
       action={saveCategory}
     >
       {(fe) => (
